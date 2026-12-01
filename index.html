@@ -71,6 +71,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #embers i{position:absolute;bottom:-6px;border-radius:50%;display:block;
   background:radial-gradient(circle,rgba(255,40,25,.85),rgba(255,30,20,0) 70%);
   animation:ember-rise linear infinite;will-change:transform,opacity}
+#embers i.big{filter:blur(7px);background:radial-gradient(circle,rgba(255,60,30,.5),rgba(255,30,20,0) 70%)}
 @keyframes ember-rise{0%{transform:translateY(0);opacity:0}
   12%{opacity:var(--o,.5)}85%{opacity:var(--o,.5)}100%{transform:translateY(-78vh);opacity:0}}
 .hero-fig{position:absolute;left:var(--gutter);right:var(--gutter);top:96px;height:82%;
@@ -156,15 +157,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .flash-row .fr-name{font-family:var(--cond);font-weight:500;letter-spacing:.01em;transition:transform .35s var(--ease)}
 .flash-row .fr-meta{font-size:clamp(13px,1.4vw,21px);font-weight:400;white-space:nowrap;text-align:right}
 .flash-row .fr-thumb{flex:none;width:clamp(64px,7vw,110px);aspect-ratio:1;border-radius:4px;overflow:hidden;
-  background-color:#111;background-image:url("img/flash-grid.jpg");background-size:208% 208%;border:1px solid rgba(8,8,8,.5)}
-.fr-thumb.q1{background-position:2% 2%}.fr-thumb.q2{background-position:97% 2%}
-.fr-thumb.q3{background-position:2% 97%}.fr-thumb.q4{background-position:97% 97%}
+  background-color:#111;border:1px solid rgba(8,8,8,.5)}
+.flash-row .fr-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .flash-row:hover .fr-name{transform:translateX(14px)}
 .flash-row:hover{background:rgba(8,8,8,.06)}
 .flash-row .fr-view{font-size:21px;font-weight:400;display:flex;align-items:center;gap:12px;flex:none}
 .flash-row .fr-view svg{width:24px;height:24px}
 @media(max-width:760px){.flash-row{flex-wrap:wrap;gap:8px 16px;padding:16px 0}
   .flash-row .fr-thumb{display:none}.flash-row .fr-view{font-size:15px}}
+
+/* ---------- film (frame by frame) ---------- */
+.film{background:var(--song);color:var(--paper);padding:9% var(--gutter) 9%}
+.film .kicker{font-family:var(--cond);letter-spacing:.35em;text-transform:uppercase;font-size:13px;color:var(--red);margin-bottom:14px}
+.film h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(48px,7vw,110px);line-height:.95}
+.film .film-sub{margin:22px 0 54px;max-width:620px;text-transform:uppercase;font-size:clamp(16px,1.5vw,21px);line-height:1.55;color:#cfcdc6}
+.film-video{position:relative;border-radius:5px;overflow:hidden}
+.film-video video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
+.film-video figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;
+  padding:16px 20px;font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))}
+.film-video figcaption span:first-child{color:var(--red)}
+.film-stills{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px}
+.film-stills figure{border-radius:5px;overflow:hidden;position:relative}
+.film-stills img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.film-stills figcaption{position:absolute;left:0;right:0;bottom:0;padding:14px 18px;
+  font-family:var(--cond);text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,0),rgba(0,0,0,.65))}
+@media(max-width:760px){.film-stills{grid-template-columns:1fr}}
 
 /* ---------- ritual ---------- */
 .ritual{background:var(--ink);color:var(--paper);padding:9% var(--gutter) 9%}
@@ -270,11 +289,9 @@ body.menu-open{overflow:hidden}
   align-items:center;justify-content:center;padding:24px}
 .lightbox.open{display:flex}
 .lb-card{width:min(680px,94vw);color:#fff;text-align:center}
-.lb-img{width:min(520px,86vw);aspect-ratio:1;margin:0 auto;border-radius:6px;
-  background-image:url("img/flash-grid.jpg");background-size:208% 208%;
-  border:1px solid rgba(255,255,255,.25)}
-.lb-img.q1{background-position:2% 2%}.lb-img.q2{background-position:97% 2%}
-.lb-img.q3{background-position:2% 97%}.lb-img.q4{background-position:97% 97%}
+.lb-img{width:min(520px,86vw);aspect-ratio:1;margin:0 auto;border-radius:6px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.25);background:#111}
+.lb-img img{width:100%;height:100%;object-fit:cover;display:block}
 .lb-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;
   font-size:clamp(34px,6vw,56px);margin:26px 0 8px}
 .lb-card p{text-transform:uppercase;font-size:17px;color:#cfcdc6;line-height:1.5}
@@ -389,29 +406,55 @@ body.menu-open{overflow:hidden}
     <p class="flash-sub" data-reveal>Four designs from the current sheet. Each one is tattooed once,
       then retired — when it is gone, it is gone.</p>
     <button class="flash-row" data-flash="q1">
-      <span class="fr-thumb q1" aria-hidden="true"></span>
+      <span class="fr-thumb"><img src="img/flash-snake.jpg" alt="Snake Coil flash design" loading="lazy"></span>
       <span class="fr-name">Snake Coil</span>
       <span class="fr-meta">Blackwork · Arm / Back</span>
       <span class="fr-view">View <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 L18 6 M9 6 h9 v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
     </button>
     <button class="flash-row" data-flash="q2">
-      <span class="fr-thumb q2" aria-hidden="true"></span>
+      <span class="fr-thumb"><img src="img/flash-moth.jpg" alt="Death Moth flash design" loading="lazy"></span>
       <span class="fr-name">Death Moth</span>
       <span class="fr-meta">Fine Line · Chest / Back</span>
       <span class="fr-view">View <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 L18 6 M9 6 h9 v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
     </button>
     <button class="flash-row" data-flash="q3">
-      <span class="fr-thumb q3" aria-hidden="true"></span>
+      <span class="fr-thumb"><img src="img/flash-dagger.jpg" alt="Dagger and Rose flash design" loading="lazy"></span>
       <span class="fr-name">Dagger &amp; Rose</span>
       <span class="fr-meta">Neo-Traditional · Forearm</span>
       <span class="fr-view">View <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 L18 6 M9 6 h9 v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
     </button>
     <button class="flash-row" data-flash="q4">
-      <span class="fr-thumb q4" aria-hidden="true"></span>
+      <span class="fr-thumb"><img src="img/flash-moon.jpg" alt="Night Moon flash design" loading="lazy"></span>
       <span class="fr-name">Night Moon</span>
       <span class="fr-meta">Fine Line · Shoulder / Ankle</span>
       <span class="fr-view">View <svg viewBox="0 0 24 24" fill="none"><path d="M6 18 L18 6 M9 6 h9 v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
     </button>
+  </section>
+
+  <!-- FILM -->
+  <section class="film" id="film">
+    <p class="kicker" data-reveal>Frame by frame</p>
+    <h2 data-reveal>The session,<br>in motion</h2>
+    <p class="film-sub" data-reveal>Eight seconds, looped — the room breathing: low light, slow
+      lines, the needle's rhythm. No sound, just the work.</p>
+    <figure class="film-video" data-reveal>
+      <video id="filmVideo" poster="img/studio.jpg"
+        autoplay muted loop playsinline preload="metadata">
+        <source src="video/session-loop.mp4" type="video/mp4">
+        <source src="video/session-loop.webm" type="video/webm">
+      </video>
+      <figcaption><span>● Rec — session loop, 8s</span><span>Sound off</span></figcaption>
+    </figure>
+    <div class="film-stills">
+      <figure data-reveal>
+        <img src="img/artist-work.jpg" alt="Tattoo artist at work on a client's chest piece" loading="lazy">
+        <figcaption>In session</figcaption>
+      </figure>
+      <figure data-reveal>
+        <img src="img/healed-work.jpg" alt="Healed blackwork snake tattoo on a forearm" loading="lazy">
+        <figcaption>Healed — Snake Coil</figcaption>
+      </figure>
+    </div>
   </section>
 
   <!-- RITUAL -->
@@ -505,7 +548,7 @@ body.menu-open{overflow:hidden}
 <!-- flash lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Flash design">
   <div class="lb-card">
-    <div class="lb-img q1" id="lbImg"></div>
+    <div class="lb-img"><img id="lbImgEl" src="img/flash-snake.jpg" alt="Snake Coil flash design"></div>
     <h3 id="lbTitle">Snake Coil</h3>
     <p id="lbText">Blackwork · Arm / Back — tattooed once, then retired.</p>
     <button class="lb-close" id="lbClose">Close ✕</button>
@@ -520,6 +563,12 @@ body.menu-open{overflow:hidden}
 "use strict";
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* The hero intro must play AFTER the loader lifts, not underneath it.
+   (Root cause #1: the old timeline started at parse, so the letter-split
+   played behind the red loader and the user only ever saw the end state.) */
+var introTl = null;
+function startIntro(){ if(introTl) introTl.play(0); }
+
 /* ---------- loader failsafe: exits on load OR after 2.2s, whatever happens ---------- */
 var loader = document.getElementById("loader"),
     ldNum = document.getElementById("ldNum"),
@@ -528,6 +577,7 @@ var loader = document.getElementById("loader"),
 function killLoader(){
   if(loaderGone) return; loaderGone = true;
   loader.classList.add("done");
+  setTimeout(startIntro, 450); /* curtain lifts, then the letters rise */
   setTimeout(function(){ loader.remove(); }, 800);
 }
 var tick = setInterval(function(){
@@ -551,14 +601,16 @@ track.innerHTML = half + half;
    crashed at random points.) Dots rise and fade; nothing repaints the hero. */
 (function embers(){
   if(reduceMotion) return;
-  var box = document.getElementById("embers"), n = window.innerWidth < 500 ? 16 : 26;
+  var box = document.getElementById("embers"), n = window.innerWidth < 500 ? 26 : 42;
   for(var i=0;i<n;i++){
-    var s = document.createElement("i"), sz = (Math.random()*3+1.5).toFixed(1);
+    var s = document.createElement("i"), big = Math.random() < 0.18,
+        sz = big ? (Math.random()*14+12).toFixed(1) : (Math.random()*5+2).toFixed(1);
+    if(big) s.className = "big";
     s.style.width = sz+"px"; s.style.height = sz+"px";
     s.style.left = (Math.random()*100).toFixed(1)+"%";
-    s.style.setProperty("--o", (Math.random()*.5+.2).toFixed(2));
-    s.style.animationDuration = (Math.random()*9+8).toFixed(1)+"s";
-    s.style.animationDelay = (-Math.random()*16).toFixed(1)+"s";
+    s.style.setProperty("--o", big ? (Math.random()*.15+.12).toFixed(2) : (Math.random()*.6+.35).toFixed(2));
+    s.style.animationDuration = (Math.random()*7+7).toFixed(1)+"s";
+    s.style.animationDelay = (-Math.random()*14).toFixed(1)+"s";
     box.appendChild(s);
   }
 })();
@@ -570,7 +622,7 @@ gsap.registerPlugin(ScrollTrigger);
 /* Lenis smooth scroll */
 var lenis = null;
 if(window.Lenis && !reduceMotion){
-  lenis = new Lenis({ lerp: 0.09, smoothWheel: true });
+  lenis = new Lenis({ lerp: 0.09, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.1, touchMultiplier: 1.5 });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(function(t){ lenis.raf(t*1000); });
   gsap.ticker.lagSmoothing(0);
@@ -598,13 +650,16 @@ if(!reduceMotion){
   gsap.set(letters, {opacity: 0, filter: "blur(10px)", y: ".75em"});
   gsap.set(".hero-meta, .hero-book, .scroll-cue", {opacity: 0});
   gsap.set("#heroImg", {scale: 1.12});
-  var intro = gsap.timeline({delay: .9});
+  var intro = gsap.timeline({paused: true});
+  introTl = intro;
   intro.to("#heroImg", {scale: 1, duration: 1.4, ease: "power3.out"}, 0)
        .to(letters, {opacity: 1, filter: "blur(0px)", y: "0em", duration: .9,
           ease: "power3.out", stagger: .035}, .15)
        .to(".hero-meta", {opacity: 1, duration: .8}, .8)
        .to(".hero-book", {opacity: 1, duration: .8}, 1)
        .to(".scroll-cue", {opacity: 1, duration: .8}, 1.1);
+  /* hero background breathes slowly, so the hero stays alive even without scrolling */
+  gsap.to(".hero-bg img", {scale: 1.12, duration: 22, ease: "sine.inOut", yoyo: true, repeat: -1});
   /* hero parallax scrub */
   gsap.to(".hero-fig", {yPercent: 14, scale: 1.06, ease: "none",
     scrollTrigger: {trigger: ".hero", start: "top top", end: "bottom top", scrub: true}});
@@ -616,7 +671,7 @@ if(!reduceMotion){
 
 /* ---------- marquee ---------- */
 if(!reduceMotion){
-  gsap.to("#tickerTrack", {xPercent: -50, ease: "none", duration: 26, repeat: -1});
+  gsap.to("#tickerTrack", {xPercent: -50, ease: "none", duration: 16, repeat: -1});
 }
 
 /* ---------- scroll reveals ---------- */
@@ -627,16 +682,44 @@ document.querySelectorAll("[data-reveal]").forEach(function(el){
 });
 /* flash rows stagger */
 if(!reduceMotion){
-  gsap.from(".flash-row", {y: 36, opacity: 0, duration: .9, ease: "power3.out", stagger: .08,
+  gsap.from("#flash .flash-row", {y: 36, opacity: 0, duration: .9, ease: "power3.out", stagger: .08,
     scrollTrigger: {trigger: ".flash", start: "top 75%"}});
-  gsap.from(".rit-step", {y: 44, opacity: 0, duration: .9, ease: "power3.out", stagger: .12,
-    scrollTrigger: {trigger: ".ritual-grid", start: "top 85%"}});
+  /* flash rows scrub sideways as you scroll past — the sheet slides under your eye */
+  gsap.utils.toArray("#flash .flash-row").forEach(function(row){
+    gsap.fromTo(row.querySelector(".fr-name"), {x: -56}, {x: 0, ease: "none",
+      scrollTrigger: {trigger: row, start: "top 96%", end: "top 52%", scrub: 0.6}});
+    gsap.fromTo(row.querySelector(".fr-thumb"), {scale: .82, rotate: -4}, {scale: 1, rotate: 0, ease: "none",
+      scrollTrigger: {trigger: row, start: "top 96%", end: "top 55%", scrub: 0.6}});
+  });
+  gsap.to(".flash h2", {xPercent: 6, ease: "none",
+    scrollTrigger: {trigger: ".flash", start: "top bottom", end: "bottom top", scrub: true}});
+  /* ritual: pinned on desktop, steps play in sequence as you scroll; plain reveal on phone */
+  var mm = gsap.matchMedia();
+  mm.add("(min-width: 821px)", function(){
+    var rt = gsap.timeline({scrollTrigger: {trigger: ".ritual", start: "top top",
+      end: "+=480", pin: true, scrub: 0.6, anticipatePin: 1}});
+    rt.fromTo(".rit-step", {y: 70, opacity: 0}, {y: 0, opacity: 1, duration: 1, stagger: .35, ease: "power2.out"});
+  });
+  mm.add("(max-width: 820px)", function(){
+    gsap.from(".rit-step", {y: 44, opacity: 0, duration: .9, ease: "power3.out", stagger: .12,
+      scrollTrigger: {trigger: ".ritual-grid", start: "top 85%"}});
+  });
+  /* about photo parallax */
+  gsap.fromTo(".about-photo img", {yPercent: -8}, {yPercent: 8, ease: "none",
+    scrollTrigger: {trigger: ".about", start: "top bottom", end: "bottom top", scrub: true}});
   /* studio parallax */
-  gsap.fromTo("#studioImg", {yPercent: -8}, {yPercent: 8, ease: "none",
+  gsap.fromTo("#studioImg", {yPercent: -12, scale: 1.12}, {yPercent: 12, scale: 1.2, ease: "none",
     scrollTrigger: {trigger: ".studio", start: "top bottom", end: "bottom top", scrub: true}});
+  /* film video settles as it enters */
+  gsap.fromTo("#filmVideo", {scale: 1.07}, {scale: 1, ease: "none",
+    scrollTrigger: {trigger: ".film-video", start: "top bottom", end: "top 30%", scrub: true}});
   gsap.from(".studio-cap h2", {y: 60, opacity: 0, duration: 1, ease: "power3.out",
     scrollTrigger: {trigger: ".studio", start: "top 60%"}});
 }
+
+/* ---------- film video: nudge autoplay (muted + playsinline already set) ---------- */
+var filmVideo = document.getElementById("filmVideo");
+if(filmVideo){ var pv = filmVideo.play(); if(pv && pv.catch) pv.catch(function(){}); }
 
 /* ---------- page wipe + anchor navigation ---------- */
 var wipe = document.getElementById("wipe"), wipeWord = wipe.querySelector(".wipe-word"),
@@ -667,6 +750,7 @@ var menu = document.getElementById("menu"),
 function openMenu(){
   menu.classList.add("open"); backdrop.classList.add("show");
   document.body.classList.add("menu-open");
+  if(lenis) lenis.stop();
   if(!reduceMotion){
     gsap.fromTo(".menu-body .footer-nav a", {y: 40, opacity: 0},
       {y: 0, opacity: 1, duration: .7, ease: "power3.out", stagger: .06, delay: .12});
@@ -677,6 +761,7 @@ function openMenu(){
 function closeMenu(){
   menu.classList.remove("open"); backdrop.classList.remove("show");
   document.body.classList.remove("menu-open");
+  if(lenis) lenis.start();
 }
 document.getElementById("menuOpen").addEventListener("click", openMenu);
 document.getElementById("menuClose").addEventListener("click", closeMenu);
@@ -686,21 +771,23 @@ document.addEventListener("keydown", function(e){
 });
 
 /* ---------- flash lightbox ---------- */
-var lb = document.getElementById("lightbox"), lbImg = document.getElementById("lbImg"),
+var lb = document.getElementById("lightbox"), lbImgEl = document.getElementById("lbImgEl"),
     lbTitle = document.getElementById("lbTitle"), lbText = document.getElementById("lbText");
 var FLASH = {
-  q1: ["Snake Coil", "Blackwork · Arm / Back — coiled, red-eyed, drawn to wrap the limb. Tattooed once, then retired."],
-  q2: ["Death Moth", "Fine line · Chest / Back — grey wings, red dust. Quiet at rest, loud up close. Tattooed once, then retired."],
-  q3: ["Dagger & Rose", "Neo-traditional · Forearm — steel through bloom. The studio's most asked-after flash. Tattooed once, then retired."],
-  q4: ["Night Moon", "Fine line · Shoulder / Ankle — a crescent that keeps its own time. Tattooed once, then retired."]
+  q1: ["Snake Coil", "Blackwork · Arm / Back — coiled, red-eyed, drawn to wrap the limb. Tattooed once, then retired.", "img/flash-snake.jpg"],
+  q2: ["Death Moth", "Fine line · Chest / Back — grey wings, red dust. Quiet at rest, loud up close. Tattooed once, then retired.", "img/flash-moth.jpg"],
+  q3: ["Dagger & Rose", "Neo-traditional · Forearm — steel through bloom. The studio's most asked-after flash. Tattooed once, then retired.", "img/flash-dagger.jpg"],
+  q4: ["Night Moon", "Fine line · Shoulder / Ankle — a crescent that keeps its own time. Tattooed once, then retired.", "img/flash-moon.jpg"]
 };
 function openLightbox(q){
   var d = FLASH[q]; if(!d) return;
-  lbImg.className = "lb-img " + q; lbTitle.textContent = d[0]; lbText.textContent = d[1];
+  lbImgEl.src = d[2]; lbImgEl.alt = d[0] + " flash design";
+  lbTitle.textContent = d[0]; lbText.textContent = d[1];
   lb.classList.add("open"); document.body.classList.add("menu-open");
+  if(lenis) lenis.stop();
   if(!reduceMotion) gsap.fromTo(".lb-card", {y: 30, opacity: 0}, {y: 0, opacity: 1, duration: .5, ease: "power3.out"});
 }
-function closeLightbox(){ lb.classList.remove("open"); document.body.classList.remove("menu-open"); }
+function closeLightbox(){ lb.classList.remove("open"); document.body.classList.remove("menu-open"); if(lenis) lenis.start(); }
 document.querySelectorAll("[data-flash]").forEach(function(b){
   b.addEventListener("click", function(){ closeMenu(); openLightbox(b.getAttribute("data-flash")); });
 });
